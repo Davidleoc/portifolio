@@ -292,21 +292,25 @@
             </div>
             <span class="date">Site personalisado &#8212; LBV</span>
             <p>
-                Script de automação que conecta o sistema de monitoramento Nagios XI ao Jira, abrindo chamados automaticamente
-                quando um problema é detectado na infraestrutura.
+                Infraestrutura completa, em produção, de dois sistemas para uma confeitaria: um site público onde o cliente monta a encomenda e a envia pelo WhatsApp, e um sistema interno de gestão (encomendas, clientes, estoque, financeiro e metas).
+                Os dois rodam na Cloudflare, em arquitetura serverless (Workers), usam o mesmo banco de dados gerenciado (D1, baseado em SQLite), então cada pedido feito no site já aparece na gestão.
+                Configurei domínio, subdomínio, DNS e HTTPS, deploy com possibilidade de voltar à versão anterior, rotinas agendadas via cron e um backup semanal automatizado. 
+                A operação está documentada num manual e num roteiro de recuperação de desastre. Por ser um projeto de cliente, o código é privado...
             </p>
             <ul>
                 <li><strong>Problema:</strong> Uma confeitaria recebia todos os pedidos por mensagem, sem controle de encomendas, estoque ou financeiro. E além disso não tinha onde centralizar seus produtos, e históricos da loja.</li>
-                <li><strong>Solução:</strong> Montei e opero na Cloudflare dois sistemas (site de pedidos e gestão interna) que usam o mesmo banco, com deploy, domínio, HTTPS, rotinas agendadas, backup semanal automático e um roteiro de recuperação documentado.</li>
-                <li><strong>Impacto:</strong> Está em uso real pela cliente, com custo de hospedagem próximo de zero. Trazendo mais publico, mostrando os produtos, centralizando suas vendas e controle gerencial sobre a confeitaria.</li>
+                <li><strong>Solução:</strong> Dois sistemas serverless na Cloudflare com banco compartilhado. Uma rotina diária via cron arquiva registros antigos, e toda segunda-feira um backup do banco inteiro é compactado e enviado por e-mail,
+                    ficando guardado fora do provedor (off-site). Se o envio falhar, o sistema tenta de novo nos dias seguintes, e existe um script de restauração documentado. Os segredos ficam fora do código,
+                    e o login tem MFA por e-mail, bloqueio após tentativas erradas e permissões separadas por perfil de usuário.</li>
+                <li><strong>Impacto:</strong> Sistema em uso real pela cliente, sem nenhum servidor para manter e com custo de hospedagem praticamente zero. Os pedidos chegam padronizados, os dados do negócio ficam centralizados e há backup automático com plano de recuperação testável.</li>
             </ul>
             <div class="tech-tags">
-                <span class="tech-tag">Cloudflare Workers</span>
-                <span class="tech-tag">D1(Banco de dados da Cloudflare) (cliente)</span>
+                <span class="tech-tag">Cloudflare Workers e D1(Banco de dados da Cloudflare)</span>
+                <span class="tech-tag">HTTPS / DNS</span>
                 <span class="tech-tag">Cron</span>
                 <span class="tech-tag">Backup automatizado</span>
             </div>
-            <a href="https://doceeafeto.com/" target="_blank" class="btn btn-repo">&#128193; O Repositório do projeto é privado, mas o site é publico.</a>
+            <a href="https://doceeafeto.com/" target="_blank" class="btn btn-repo">&#128193; Acesse o site da Doce & Afeto.</a>
         </div>
 
         <!-- PLACEHOLDER: Mais projetos em breve -->
